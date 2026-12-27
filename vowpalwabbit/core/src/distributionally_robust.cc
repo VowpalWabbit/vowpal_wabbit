@@ -305,6 +305,7 @@ size_t read_model_field(io_buf& io, VW::estimators::chi_squared& chisq)
   bytes += read_model_field(io, chisq._wmin);
   bytes += read_model_field(io, chisq._wmax);
 
+  chisq._delta = VW::estimators::chi_squared::chisq_onedof_isf(chisq._alpha);
   chisq._duals_stale = true;
   return bytes;
 }

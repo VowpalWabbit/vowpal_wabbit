@@ -135,7 +135,7 @@ TEST(CressiereadTest, Persist)
 
 TEST(CressiereadTest, ModelSerialization)
 {
-  VW::estimators::cressieread cr;
+  VW::estimators::cressieread cr(0.01, 1.0);
   cr.update(0.5f, 1.0f);
   cr.update(0.75f, 0.5f);
   cr.update(1.0f, 0.8f);
@@ -162,4 +162,11 @@ TEST(CressiereadTest, ModelSerialization)
   EXPECT_FLOAT_EQ(cr2.ips, cr.ips);
   EXPECT_FLOAT_EQ(cr2.last_w, cr.last_w);
   EXPECT_FLOAT_EQ(cr2.last_r, cr.last_r);
+  EXPECT_FLOAT_EQ(cr2.lower_bound(), cr.lower_bound());
+  EXPECT_FLOAT_EQ(cr2.upper_bound(), cr.upper_bound());
+
+  cr.update(1.25f, 0.75f);
+  cr2.update(1.25f, 0.75f);
+  EXPECT_FLOAT_EQ(cr2.lower_bound(), cr.lower_bound());
+  EXPECT_FLOAT_EQ(cr2.upper_bound(), cr.upper_bound());
 }
